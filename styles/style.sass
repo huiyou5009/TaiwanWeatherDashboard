@@ -303,6 +303,11 @@ body
         stroke-dashoffset: -32
 
 $warnAM: 3.0s ease-in-out infinite
+// $actived_stroke: #4772e9
+// $actived_fill: #8fa6e6
+$actived_rect: $map_hover
+$actived_stroke: #8547e9
+$actived_fill: #b799e7
 
 .map_countyArea.isAlert.singleG,
 .map_countyArea.isAlert.satellitesG .mainIsland
@@ -322,6 +327,8 @@ path.map_countyArea.isWarning:not(.isAlert),
 .map_countyArea.isWarning:not(.isAlert) path
     animation: none
     fill: var(--warn-color)
+    &.isActive
+        fill: $actived_fill
 
 $warn_alert: "#ec788c"
 @media (prefers-reduced-motion: reduce)
@@ -333,16 +340,29 @@ $warn_alert: "#ec788c"
         fill: $warn_alert
 
 .map_countyArea.isActive.singleG,
+.map_countyArea.isActive.isWarningsingleG,
+.map_countyArea.isActive.isWarning.satellitesG .mainIsland,
 .map_countyArea.isActive.satellitesG .mainIsland
-    stroke: #4772e9
+    animation: none
+    fill: $actived_fill
+    stroke: $actived_stroke
     stroke-width: 3px
     stroke-linejoin: round
+
     // filter: drop-shadow(0px 0px 3px #5bc0eb)
+
+.map_countyArea.isActive .offshoreIslands,
+.map_countyArea.isActive.isWarning .offshoreIslands,
+.map_countyArea.isActiveOSI .offshoreIslands,
+.map_countyArea.isActiveOSI.isWarning .offshoreIslands
+    animation: none
+    fill: $actived_fill
+    stroke: $actived_fill
 
 .map_countyArea.isActiveOSI rect,
 .map_countyArea.isWarning.isActiveOSI rect
     animation: none
-    stroke: $map_hover
+    stroke: $actived_rect
     stroke-width: 3px
     stroke-dasharray: none
     stroke-linejoin: round

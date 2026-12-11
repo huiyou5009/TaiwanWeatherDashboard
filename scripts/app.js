@@ -317,6 +317,30 @@ const getPeriodAT = (list, nowMs) => {
   });
 }
 
+const formatAge = (ms) => {
+  // const mins = Math.round((Date.now() - ms / 60000));
+  const mins = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if (mins < 60) return mins + "分鐘前";
+  if (mins < 24 * 60) return Math.floor(mins / 60) + "小時前";
+  return Math.floor(mins / (24 * 60))+ "天前";
+};
+
+const update_style = "datetime";
+
+const formatUpdated = (data) => {
+  if (update_style === "age") {
+    return "更新於 " + data.updatedAt + "(" + formatAge(data.obsTimeMS) + ")";
+  }
+  if (update_style === "datetime") {
+    return "更新於 " + data.updatedAtFull;
+  }
+  if (update_style === "both") {
+    return "更新於 " + data.updatedAtFull + "(" + formatAge(data.obsTimeMS) + ")";
+  }
+  const isToday = data.obsDate === todayKey();
+  return "更新於 " + (isToday ? data.updatedAt : data.updatedAtFull
+  )
+};
 
 
 // 資料更替
@@ -352,7 +376,7 @@ const overWriteData = (data) =>{
     
     info.sunriseDT.textContent = show(sun && sun.sunrise);
     info.sunsetDT.textContent  = show(sun && sun.sunset);
-    info.updateTime.textContent = "更新於 " + data.updatedAt;
+    info.updateTime.textContent = formatUpdated(data);
     
     info.windSpeedDT.textContent = show(data.windSpeed);
     info.windDirectionDT.textContent = show(data.windDirection);
@@ -647,6 +671,7 @@ const transformObservation = (rawData) => {
 
     const w = chosen.WeatherElement;
     const dateTime = chosen.ObsTime.DateTime;
+    const obsTimeMS = new Date(dateTime).getTime();
     const hour = Number(dateTime.slice(11, 13));
     const isDaytime = (hour >= 6 && hour < 18);
     const deg = toNum(w.WindDirection);
@@ -662,6 +687,9 @@ const transformObservation = (rawData) => {
         isPreferred: isPreferred,
         altitude: toNum(chosen.GeoInfo.StationAltitude) || 0,
         updatedAt: dateTime.slice(11, 16), 
+        obsTimeMS: obsTimeMS,
+        obsDate: dateTime.slice(0, 10),
+        updatedAtFull: dateTime.slice(5, 16).replace('T',' ').replace('-','/'),
         isDaytime: isDaytime,
         temp: temp,
         condition:  replaceMist(condition),
@@ -761,7 +789,7 @@ const transformUV = (rawData) => {
 
     const found = list.find(function (p) { return p.value !== null; });
 
-    result[county] = found ? { value: found.value, time: found.time, site: wanted } : null;
+    result[county] = found ? { value: Math.round(found.value), time: found.time, site: wanted } : null;
   });
     
 
@@ -856,7 +884,7 @@ const getSunTimes = (county) => {
 
 
 // const NOW_OVERRIDE = new Date('20yy-mm-ddT20:00:00+08:00').getTime();  //擷取資料前有效時間
-const NOW_OVERRIDE = null;
+// const NOW_OVERRIDE = null;
 function nowMs() { return NOW_OVERRIDE || Date.now(); }
 
 const loadWarning = () => {

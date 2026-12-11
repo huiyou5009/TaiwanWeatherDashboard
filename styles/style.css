@@ -401,6 +401,10 @@ path.map_countyArea.isWarning:not(.isAlert),
   animation: none;
   fill: var(--warn-color);
 }
+path.map_countyArea.isWarning:not(.isAlert).isActive,
+.map_countyArea.isWarning:not(.isAlert) path.isActive {
+  fill: #b799e7;
+}
 
 @media (prefers-reduced-motion: reduce) {
   path.map_countyArea.isWarning, .map_countyArea.isWarning path {
@@ -413,10 +417,23 @@ path.map_countyArea.isWarning:not(.isAlert),
   }
 }
 .map_countyArea.isActive.singleG,
+.map_countyArea.isActive.isWarningsingleG,
+.map_countyArea.isActive.isWarning.satellitesG .mainIsland,
 .map_countyArea.isActive.satellitesG .mainIsland {
-  stroke: #4772e9;
+  animation: none;
+  fill: #b799e7;
+  stroke: #8547e9;
   stroke-width: 3px;
   stroke-linejoin: round;
+}
+
+.map_countyArea.isActive .offshoreIslands,
+.map_countyArea.isActive.isWarning .offshoreIslands,
+.map_countyArea.isActiveOSI .offshoreIslands,
+.map_countyArea.isActiveOSI.isWarning .offshoreIslands {
+  animation: none;
+  fill: #b799e7;
+  stroke: #b799e7;
 }
 
 .map_countyArea.isActiveOSI rect,
